@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Data lokal: harga mentah, laporan keuangan, dan daftar saham hasil scraping.
+# Tidak dibagikan; buat ulang dengan scripts/build_universe.py dan build_factors.py.
+data/cache/
+data/universe.csv
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Kredensial: jangan pernah di-commit
+.env
+*.token
+*curl*.txt
+# Python environment
+.env/

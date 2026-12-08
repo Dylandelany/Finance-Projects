@@ -1,0 +1,52 @@
+date,rate_pct,instrument
+2010-01-01,6.50,BI Rate
+2011-02-04,6.75,BI Rate
+2011-10-11,6.50,BI Rate
+2011-11-10,6.00,BI Rate
+2012-02-09,5.75,BI Rate
+2013-06-13,6.00,BI Rate
+2013-07-11,6.50,BI Rate
+2013-08-29,7.00,BI Rate
+2013-09-12,7.25,BI Rate
+2013-11-12,7.50,BI Rate
+2014-11-18,7.75,BI Rate
+2015-02-17,7.50,BI Rate
+2016-01-14,7.25,BI Rate
+2016-02-18,7.00,BI Rate
+2016-03-17,6.75,BI Rate
+2016-06-16,6.50,BI Rate
+2016-08-19,5.25,BI 7-Day Reverse Repo Rate
+2016-09-22,5.00,BI 7-Day Reverse Repo Rate
+2016-10-20,4.75,BI 7-Day Reverse Repo Rate
+2017-08-22,4.50,BI 7-Day Reverse Repo Rate
+2017-09-22,4.25,BI 7-Day Reverse Repo Rate
+2018-05-17,4.50,BI 7-Day Reverse Repo Rate
+2018-05-30,4.75,BI 7-Day Reverse Repo Rate
+2018-06-29,5.25,BI 7-Day Reverse Repo Rate
+2018-08-15,5.50,BI 7-Day Reverse Repo Rate
+2018-09-27,5.75,BI 7-Day Reverse Repo Rate
+2018-11-15,6.00,BI 7-Day Reverse Repo Rate
+2019-07-18,5.75,BI 7-Day Reverse Repo Rate
+2019-08-22,5.50,BI 7-Day Reverse Repo Rate
+2019-09-19,5.25,BI 7-Day Reverse Repo Rate
+2019-10-24,5.00,BI 7-Day Reverse Repo Rate
+2020-02-20,4.75,BI 7-Day Reverse Repo Rate
+2020-03-19,4.50,BI 7-Day Reverse Repo Rate
+2020-06-18,4.25,BI 7-Day Reverse Repo Rate
+2020-07-16,4.00,BI 7-Day Reverse Repo Rate
+2020-11-19,3.75,BI 7-Day Reverse Repo Rate
+2021-02-18,3.50,BI 7-Day Reverse Repo Rate
+2022-08-23,3.75,BI 7-Day Reverse Repo Rate
+2022-09-22,4.25,BI 7-Day Reverse Repo Rate
+2022-10-20,4.75,BI 7-Day Reverse Repo Rate
+2022-11-17,5.25,BI 7-Day Reverse Repo Rate
+2022-12-22,5.50,BI 7-Day Reverse Repo Rate
+2023-01-19,5.75,BI 7-Day Reverse Repo Rate
+2023-10-19,6.00,BI 7-Day Reverse Repo Rate
+2024-04-24,6.25,BI-Rate
+2024-09-18,6.00,BI-Rate
+2025-01-15,5.75,BI-Rate
+2025-05-21,5.50,BI-Rate
+2025-07-16,5.25,BI-Rate
+2025-08-20,5.00,BI-Rate
+2025-09-17,4.75,BI-Rate

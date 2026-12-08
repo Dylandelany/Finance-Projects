@@ -1,0 +1,7 @@
+# PERFA - dependensi Python (Python 3.10+)
+flask>=3.0
+pandas>=2.0
+numpy>=1.24
+statsmodels>=0.14
+plotly>=5.18
+yfinance>=0.2.50

@@ -1,0 +1,23 @@
+{% extends "result_base.html" %}
+{% from "_macros.html" import factor_table %}
+
+{% block title %}PERFA - Faktor IDX{% endblock %}
+
+{% block page %}
+<div class="grid">
+  <div class="frame wide">{{ chart_html.attribution | safe }}</div>
+  <div class="frame">{{ chart_html.loadings | safe }}</div>
+  <div class="stack">
+    {% for m in models %}
+    <section>
+      {% if m.rows %}
+      <h2>{{ m.name }} <span class="dim">R² {{ m.r2 }}</span></h2>
+      {{ factor_table(m.rows) }}
+      {% else %}
+      <h2>{{ m.name }} <span class="dim">{{ m.reason }}</span></h2>
+      {% endif %}
+    </section>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

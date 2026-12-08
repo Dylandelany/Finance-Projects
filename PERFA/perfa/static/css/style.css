@@ -1,0 +1,148 @@
+/* PERFA: tampilan sederhana ala jendela desktop klasik (putih, monospace) */
+
+:root {
+  --bg: #f0f0f0;
+  --win: #ffffff;
+  --bar: #e8e8e8;
+  --border: #a0a0a0;
+  --line: #d0d0d0;
+  --text: #000000;
+  --muted: #555555;
+  --dim: #6b6b6b;
+  --pos: #006400;
+  --neg: #b00000;
+  --focus: #0078d7;
+  --font: Consolas, "Courier New", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.4;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ---------- Jendela ---------- */
+.window {
+  max-width: 1200px;
+  margin: 16px auto;
+  background: var(--win);
+  border: 1px solid var(--border);
+}
+.titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  background: var(--bar);
+  border-bottom: 1px solid var(--border);
+}
+.titlebar a { color: var(--text); text-decoration: none; font-weight: bold; }
+.titlebar span { color: var(--muted); }
+.content { padding: 12px; }
+
+/* ---------- Kontrol ---------- */
+button, select, input { font: inherit; color: inherit; }
+.btn {
+  display: inline-block;
+  padding: 2px 12px;
+  background: #e1e1e1;
+  border: 1px solid #adadad;
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: #e5f1fb; border-color: var(--focus); }
+select, input[type="file"] { background: #ffffff; border: 1px solid #7a7a7a; padding: 1px 4px; }
+:focus-visible { outline: 1px dotted var(--text); outline-offset: 1px; }
+
+/* ---------- Halaman unggah ---------- */
+.form { display: flex; flex-direction: column; gap: 8px; max-width: 520px; }
+.field { display: grid; grid-template-columns: 90px 1fr; align-items: center; gap: 8px; }
+.actions { display: flex; gap: 6px; padding-left: 98px; }
+.error { color: var(--neg); border: 1px solid var(--neg); padding: 4px 8px; margin-bottom: 10px; }
+
+/* ---------- Bar info hasil ---------- */
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.bar-right { display: flex; align-items: center; gap: 8px; }
+.inline { display: flex; align-items: center; gap: 6px; }
+
+/* ---------- Tab halaman ---------- */
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+.tab {
+  padding: 3px 12px;
+  background: var(--bar);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  color: var(--text);
+  text-decoration: none;
+  margin-bottom: -1px;
+}
+.tab.active { background: var(--win); border-bottom: 1px solid var(--win); font-weight: bold; }
+
+/* ---------- Metrik ---------- */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+.metric { background: var(--win); padding: 6px 8px; }
+.metric .k { color: var(--muted); }
+.metric .v { font-size: 18px; font-weight: bold; }
+.pos { color: var(--pos); }
+.neg { color: var(--neg); }
+
+/* ---------- Grid grafik & tabel ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.grid > * { min-width: 0; }
+.wide { grid-column: 1 / -1; }
+.frame { border: 1px solid var(--line); padding: 4px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+section { overflow-x: auto; }
+h2 { font-size: 13px; font-weight: bold; margin-bottom: 4px; }
+.status { margin-bottom: 10px; }
+.info { color: var(--muted); margin-bottom: 4px; }
+.dim { color: var(--dim); }
+.tabs { margin-top: 8px; }
+input[type="date"] { background: #ffffff; border: 1px solid #7a7a7a; padding: 1px 4px; }
+
+/* ---------- Tabel ---------- */
+.tbl { width: 100%; border-collapse: collapse; }
+.tbl th, .tbl td {
+  border: 1px solid var(--line);
+  padding: 3px 6px;
+  text-align: right;
+  white-space: nowrap;
+}
+.tbl th { background: var(--bg); font-weight: normal; }
+.tbl th:first-child, .tbl td:first-child { text-align: left; }
+.tbl td.left { text-align: left; white-space: normal; }
+.tbl tr.sig td { font-weight: bold; }
+.tbl tr.insig td { color: var(--dim); }
+
+/* ---------- Layar kecil ---------- */
+@media (max-width: 860px) {
+  .window { margin: 0; border-left: none; border-right: none; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .metrics { grid-template-columns: repeat(2, 1fr); }
+  .field { grid-template-columns: 1fr; }
+  .actions { padding-left: 0; }
+}

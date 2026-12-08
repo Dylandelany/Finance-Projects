@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% if error %}
+<p class="error" role="alert">{{ error }}</p>
+{% endif %}
+
+<form class="form" action="{{ url_for('analyze') }}" method="POST" enctype="multipart/form-data">
+  <div class="field">
+    <label for="file">File CSV</label>
+    <input type="file" id="file" name="file" accept=".csv" />
+  </div>
+  <div class="field">
+    <label for="window">Jendela</label>
+    <select id="window" name="window">
+      {% for w in windows %}
+      <option value="{{ w }}" {% if w == default_window %}selected{% endif %}>{{ w }} hari</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="actions">
+    <button type="submit" class="btn">Analisis</button>
+    {% if sample_available %}
+    <button type="submit" class="btn" name="sample" value="true" formnovalidate>Data contoh</button>
+    <a class="btn" href="{{ url_for('template_csv') }}">Template CSV</a>
+    {% endif %}
+  </div>
+</form>
+{% endblock %}

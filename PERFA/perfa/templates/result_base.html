@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block head_extra %}
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+{% endblock %}
+
+{% block content %}
+<div class="bar">
+  <span>{{ start_date }} - {{ end_date }} | {{ initial_capital }} → {{ final_wealth }} <span class="{{ 'pos' if total_positive else 'neg' }}">({{ total_return }})</span></span>
+  <span class="bar-right">
+    <form method="get" action="{{ url_for('result', token=token, page=page) }}" class="inline">
+      <label for="window">Jendela</label>
+      <select id="window" name="window" onchange="this.form.submit()">
+        {% for w in allowed_windows %}
+        <option value="{{ w }}" {% if w == window %}selected{% endif %}>{{ w }}h</option>
+        {% endfor %}
+      </select>
+    </form>
+    <a class="btn" href="{{ url_for('index') }}">Analisis baru</a>
+  </span>
+</div>
+
+<nav class="tabs" aria-label="Halaman">
+  <a class="tab{% if page == 1 %} active{% endif %}"
+     href="{{ url_for('result', token=token, page=1, window=window) }}"
+     {% if page == 1 %}aria-current="page"{% endif %}>1. CAPM &amp; Risiko</a>
+  <a class="tab{% if page == 2 %} active{% endif %}"
+     href="{{ url_for('result', token=token, page=2, window=window) }}"
+     {% if page == 2 %}aria-current="page"{% endif %}>2. Faktor IDX</a>
+</nav>
+
+{% block page %}{% endblock %}
+{% endblock %}

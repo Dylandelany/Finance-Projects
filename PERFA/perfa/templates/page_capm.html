@@ -1,0 +1,38 @@
+{% extends "result_base.html" %}
+{% from "_macros.html" import factor_table %}
+
+{% block title %}PERFA - CAPM &amp; Risiko{% endblock %}
+
+{% block page %}
+<div class="metrics">
+  {% for c in cards %}
+  <div class="metric">
+    <div class="k">{{ c.label }}</div>
+    <div class="v{% if c.positive is not none %}{% if c.positive %} pos{% else %} neg{% endif %}{% endif %}">{{ c.value }}</div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="grid">
+  <div class="frame wide">{{ chart_html.equity | safe }}</div>
+  <div class="frame">{{ chart_html.drawdown | safe }}</div>
+  <div class="frame">{{ chart_html.rolling_sharpe | safe }}</div>
+</div>
+
+<div class="grid">
+  <section>
+    <h2>CAPM</h2>
+    {{ factor_table(capm_rows) }}
+  </section>
+  <section>
+    <h2>IHSG</h2>
+    <table class="tbl">
+      <tbody>
+        {% for k, v in jkse_stats.items() %}
+        <tr><th scope="row">{{ k }}</th><td>{{ v }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+{% endblock %}

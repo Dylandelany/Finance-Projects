@@ -1,0 +1,18 @@
+{% macro factor_table(rows) %}
+<table class="tbl">
+  <thead>
+    <tr><th scope="col">Faktor</th><th scope="col">Koef</th><th scope="col">Tahunan</th><th scope="col">t</th><th scope="col">p</th></tr>
+  </thead>
+  <tbody>
+    {% for r in rows %}
+    <tr class="{{ 'sig' if r.significant else 'insig' }}">
+      <td>{{ r.name }}</td>
+      <td>{{ r.coef }}</td>
+      <td>{{ r.annualized }}</td>
+      <td>{{ r.tstat }}</td>
+      <td>{{ r.pvalue }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}
